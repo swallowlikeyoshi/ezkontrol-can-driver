@@ -35,3 +35,51 @@ def test_decode_speed_negative():
 
 def test_decode_temp():
     assert protocol.decode_temp(65) == 25
+
+
+def test_format_set_command_torque():
+    assert protocol.format_set_command("T", 25.0, True) == "SET T 10.0 1"
+
+
+def test_format_set_command_speed_stop():
+    assert protocol.format_set_command("S", 1500, False) == "SET S 1500 0"
+
+
+def test_format_set_command_clamps_current():
+    assert protocol.format_set_command("T", 50.0, True) == "SET T 10.0 1"
+
+
+def test_format_set_command_clamps_negative_current():
+    assert protocol.format_set_command("T", -50.0, True) == "SET T -10.0 1"
+
+
+def test_parse_t1_line():
+    line = "T1 48.0 -5.0 -4.8 1200"
+    assert protocol.parse_telemetry(line) == {
+        "type": "T1",
+        "bus_voltage": 48.0,
+        "bus_current": -5.0,
+        "phase_current": -4.8,
+        "speed": 1200,
+    }
+
+
+def test_parse_t2_line():
+    # status=0x01(RUNNING), err_b3=0x10 -> bit4 = Overheat_Controller
+    line = "T2 35 60 01 10 00 00"
+    result = protocol.parse_telemetry(line)
+    assert result["type"] == "T2"
+    assert result["ctrl_temp"] == 35
+    assert result["motor_temp"] == 60
+    assert result["running"] is True
+    assert result["speed_mode"] is False
+    assert result["errors"]["Overheat_Controller"] is True
+    assert result["errors"]["Overcurrent"] is False
+
+
+def test_parse_comment_line():
+    assert protocol.parse_telemetry("# handshake waiting")["type"] == "log"
+
+
+def test_parse_garbage_returns_none():
+    assert protocol.parse_telemetry("xyz random") is None
