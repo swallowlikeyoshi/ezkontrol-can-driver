@@ -83,3 +83,10 @@ def test_parse_comment_line():
 
 def test_parse_garbage_returns_none():
     assert protocol.parse_telemetry("xyz random") is None
+
+
+def test_all_error_names_order():
+    names = protocol.all_error_names()
+    assert names[0] == "Overcurrent"
+    assert "CAN" in names
+    assert len(names) == 22  # 8 + 8 + 6

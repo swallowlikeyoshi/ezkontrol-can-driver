@@ -113,3 +113,12 @@ def parse_telemetry(line: str):
     except (ValueError, IndexError):
         return None
     return None
+
+
+def all_error_names() -> list[str]:
+    """에러 인디케이터 표시 순서 (err_b3 -> err_b4 -> err_b5)."""
+    names = []
+    for key in ("err_b3", "err_b4", "err_b5"):
+        for bit in sorted(ERROR_BITS[key]):
+            names.append(ERROR_BITS[key][bit])
+    return names
