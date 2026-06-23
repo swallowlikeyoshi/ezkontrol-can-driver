@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 개인 메모 (프로젝트와 무관)
+links.txt

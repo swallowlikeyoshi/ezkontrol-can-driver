@@ -4,7 +4,7 @@
 """
 
 # UI 안전 상한 (배터리 보수적). 코드에서 한 곳만 수정.
-MAX_CURRENT_A = 10.0
+MAX_CURRENT_A = 30.0
 MAX_SPEED_RPM = 3000
 
 # 프로토콜 절대 한계

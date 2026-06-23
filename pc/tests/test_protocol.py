@@ -38,7 +38,7 @@ def test_decode_temp():
 
 
 def test_format_set_command_torque():
-    assert protocol.format_set_command("T", 25.0, True) == "SET T 10.0 1"
+    assert protocol.format_set_command("T", 25.0, True) == "SET T 25.0 1"
 
 
 def test_format_set_command_speed_stop():
@@ -46,11 +46,11 @@ def test_format_set_command_speed_stop():
 
 
 def test_format_set_command_clamps_current():
-    assert protocol.format_set_command("T", 50.0, True) == "SET T 10.0 1"
+    assert protocol.format_set_command("T", 50.0, True) == "SET T 30.0 1"
 
 
 def test_format_set_command_clamps_negative_current():
-    assert protocol.format_set_command("T", -50.0, True) == "SET T -10.0 1"
+    assert protocol.format_set_command("T", -50.0, True) == "SET T -30.0 1"
 
 
 def test_parse_t1_line():

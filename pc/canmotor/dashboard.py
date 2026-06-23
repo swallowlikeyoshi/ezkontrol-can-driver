@@ -57,6 +57,8 @@ class Dashboard(QtWidgets.QMainWindow):
         ctrl.addWidget(QtWidgets.QLabel("목표값 (음수=회생/역방향)"))
         ctrl.addWidget(self.value_spin)
         self.mode_box.currentIndexChanged.connect(self._on_mode_change)
+        # 값 변경을 즉시 반영(RUN 중이면 새 목표값으로 갱신). 하트비트가 이후 유지.
+        self.value_spin.valueChanged.connect(self._send)
 
         self.run_btn = QtWidgets.QPushButton("RUN")
         self.run_btn.setCheckable(True)
@@ -70,6 +72,12 @@ class Dashboard(QtWidgets.QMainWindow):
 
         self.status_label = QtWidgets.QLabel("미연결")
         ctrl.addWidget(self.status_label)
+
+        # 펌웨어 로그/디버그(# 라인) 표시
+        self.log_label = QtWidgets.QLabel("")
+        self.log_label.setWordWrap(True)
+        self.log_label.setStyleSheet("color:#6cf;font-size:10px;")
+        ctrl.addWidget(self.log_label)
 
         # 에러 인디케이터
         ctrl.addWidget(QtWidgets.QLabel("에러"))
@@ -130,6 +138,9 @@ class Dashboard(QtWidgets.QMainWindow):
 
     def _refresh(self):
         now = time.monotonic() - self.t0
+        log = self.latest.get("log")
+        if log:
+            self.log_label.setText(log["text"])
         t1 = self.latest.get("T1")
         if t1:
             for key in ("bus_voltage", "bus_current", "phase_current", "speed"):

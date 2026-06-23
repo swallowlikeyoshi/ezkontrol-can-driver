@@ -11,7 +11,7 @@ PC에서 제어하고 텔레메트리를 실시간 그래프로 본다.
 ## Arduino 펌웨어
 1. Arduino IDE 라이브러리 매니저에서 "CAN_BUS_Shield"(Seeed) 설치.
 2. `CAN_DRIVER.ino` 열어 Uno에 업로드.
-3. 시리얼 모니터(115200)에서 `# CAN init ok` / `# handshake done` 확인.
+3. 시리얼 모니터(115200)에서 `# CAN init ok, waiting handshake` → `# handshake done` 확인.
 
 ## 대시보드 실행
 ```bash
